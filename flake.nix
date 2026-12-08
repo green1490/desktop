@@ -2,10 +2,10 @@
   description = "NixOS setup";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       # follows channel version
       inputs.nixpkgs.follows = "nixpkgs";
     };
