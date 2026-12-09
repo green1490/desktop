@@ -14,12 +14,15 @@
         right = [
           "SystemInfo"
           [
-            "Clock"
+            "Tempo"
             "Privacy"
             "Settings"
             "Tray"
           ]
         ];
+      };
+      tempo = {
+        clock_format = "%a %H:%M";
       };
       appearance = {
         primary_color = "#5d8e8b";
@@ -37,9 +40,6 @@
           base = "#1a1b26";
           weak = "#24273a";
           strong = "#414868";
-        };
-        secondary_color = {
-          base = "#0c0d14";
         };
       };
     };
