@@ -59,7 +59,7 @@
   users.users.green1490 = {
     isNormalUser = true;
     description = "green1490";
-    extraGroups = [ "networkmanager" "wheel" "incus-admin" ];
+    extraGroups = [ "networkmanager" "wheel" "incus-admin" "libvirtd" ];
     packages = with pkgs; [];
   };
 
@@ -75,9 +75,13 @@
 
   # for incus
   virtualisation.incus.enable = true;
+  virtualisation.libvirtd.enable = true;
   networking.nftables.enable = true;
   # containers and virtual machines could access the internet
-  # networking.firewall.trustedInterfaces = [];
+  networking.firewall.trustedInterfaces = [
+    "incusbr0"
+    "virbr0"
+  ];
 
   services.pipewire = {
     enable = true;
@@ -124,6 +128,7 @@
   };
   
   programs.niri.enable = true;
+  programs.virt-manager.enable = true;
 
   environment.variables = {
     NIXOS_OZONE_WL = "1";
